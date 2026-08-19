@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Honzy World Fashion House | Curated Style</title>
+    <meta
+      name="description"
+      content="Honzy World Fashion House is a curated destination for expressive fashion, accessories, and timeless essentials."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=9" />
+  </head>
+  <body>
+    <section class="portal-gate" id="portalGate" aria-label="Honzy World member portal">
+      <div class="portal-card">
+        <div class="portal-mark">H</div>
+        <span class="eyebrow">Private access</span>
+        <h1>Honzy World<br />Fashion House</h1>
+        <p class="portal-intro">Enter your name and password to enter the house.</p>
+        <form id="portalForm" class="portal-form">
+          <label for="portalName">Name</label>
+          <input id="portalName" type="text" placeholder="Enter your name" autocomplete="username" required />
+          <label for="portalPassword">Password</label>
+          <input id="portalPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+          <p class="portal-error" id="portalError" role="alert"></p>
+          <button type="submit" class="primary-btn">Enter the house</button>
+        </form>
+        <small>Demo access: admin / honzy2026</small>
+      </div>
+    </section>
+
+    <header class="topbar">
+      <div class="container nav">
+        <div class="brand-wrap">
+          <div class="brand-mark">S</div>
+          <div>
+            <p class="brand-name">Honzy World Fashion House</p>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#shop">Shop</a>
+          <a href="#deals">Deals</a>
+          <a href="#about">About</a>
+        </nav>
+
+        <button class="cart-button" type="button" aria-label="Open cart">
+          <span>Cart</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="logout-button" id="logoutButton" type="button">Log out</button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="eyebrow">New season drops</span>
+            <h1>Style smarter, shop easier.</h1>
+            <p>
+              Discover expressive silhouettes, considered accessories, and everyday
+              essentials designed for your signature presence.
+            </p>
+            <div class="hero-actions">
+              <a href="#shop" class="primary-btn">Shop now</a>
+              <a href="#deals" class="secondary-btn">View deals</a>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <strong>20k+</strong>
+                <span>Happy buyers</span>
+              </div>
+              <div>
+                <strong>4.9/5</strong>
+                <span>Customer rating</span>
+              </div>
+              <div>
+                <strong>24/7</strong>
+                <span>Support</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="Featured products">
+            <div class="feature-card large">
+              <span class="tag">Hot deal</span>
+              <div class="product-emoji">🕶️</div>
+              <h3>Signature Frames</h3>
+              <p>₦ 18,500</p>
+            </div>
+            <div class="feature-card small">
+              <div class="product-emoji">🧣</div>
+              <h3>Silk Edit</h3>
+              <p>₦ 22,000</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="promo-strip" id="deals">
+        <div class="container promo-row">
+          <div><span>Free delivery</span> on orders above ₦ 35,000</div>
+          <div><span>Secure checkout</span> with trusted payment options</div>
+          <div><span>Easy returns</span> within 7 days</div>
+          <div><span>Visit us</span> No 100 Idris Giado Street, Wuye, Abuja</div>
+        </div>
+      </section>
+
+      <section class="catalog" id="shop">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow">Our collection</span>
+              <h2>Popular products</h2>
+            </div>
+            <div class="toolbar">
+              <label class="search-box" aria-label="Search products">
+                <span>🔎</span>
+                <input id="searchInput" type="search" placeholder="Search products" />
+              </label>
+              <select id="categoryFilter" aria-label="Filter by category">
+                <option value="all">All categories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart">
+      <div class="cart-header">
+        <h3>Your cart</h3>
+        <button class="close-cart" id="closeCart" type="button" aria-label="Close cart">×</button>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="subtotal">₦ 0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Delivery</span>
+          <strong id="deliveryFee">₦ 2,500</strong>
+        </div>
+        <div class="summary-row total">
+          <span>Total</span>
+          <strong id="totalPrice">₦ 2,500</strong>
+        </div>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <h4>Checkout</h4>
+        <input type="text" id="customerName" placeholder="Full name" required />
+        <input type="tel" id="customerPhone" placeholder="Phone number" value="09044876532" required />
+        <textarea id="customerAddress" rows="3" placeholder="Delivery address" required></textarea>
+        <button type="submit" class="checkout-btn">Proceed to checkout</button>
+      </form>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <footer class="site-footer" id="about">
+      <div class="container footer-inner">
+        <div>
+          <h3>Honzy World Fashion House</h3>
+          <p>
+            A considered wardrobe of modern fashion, signature accessories, and everyday
+            pieces with a point of view.
+          </p>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li>Phone: 09044876532</li>
+            <li>Address: No 100 Idris Giado Street, Wuye, Abuja</li>
+            <li>Shipping info</li>
+            <li>Returns</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li>About us</li>
+            <li>Our values</li>
+            <li>Contact</li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js?v=3"></script>
+  </body>
+</html>
